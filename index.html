@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!--
-  V14 — Simulador de Teoria das Filas | Ypa Higiene & Limpeza
+  V16 — Simulador de Teoria das Filas | Ypa Higiene & Limpeza
+  Fix: readParams() agora inclui cvMont/cvInsp/cvEmb (eram undefined, zerando toda simulação)
 -->
 <html lang="pt-BR">
 <head>
@@ -1924,6 +1925,9 @@ function readParams(){
     costMont:+document.getElementById('p-cost-mont').value,
     costInsp:+document.getElementById('p-cost-insp').value,
     costEmb:+document.getElementById('p-cost-emb').value,
+    cvMont:BASELINE.cvMont,
+    cvInsp:BASELINE.cvInsp,
+    cvEmb:BASELINE.cvEmb,
     _name:SCENARIOS[currentScenario]?._name||'Personalizado',
   };
 }
